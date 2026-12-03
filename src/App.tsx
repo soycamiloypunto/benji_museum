@@ -62,9 +62,15 @@ export function App() {
 
   const triggerConfetti = () => {
     confetti({
-      particleCount: 75,
-      spread: 80,
-      origin: { y: 0.25 },
+      particleCount: 90,
+      spread: 110,
+      origin: { x: 0.25, y: 0.7 },
+      colors: ['#fbbf24', '#38bdf8', '#f59e0b', '#fef08a', '#ffffff'],
+    });
+    confetti({
+      particleCount: 90,
+      spread: 110,
+      origin: { x: 0.75, y: 0.7 },
       colors: ['#fbbf24', '#38bdf8', '#f59e0b', '#fef08a', '#ffffff'],
     });
   };
@@ -108,19 +114,6 @@ export function App() {
               <span className="hidden text-slate-600 sm:inline">•</span>
               <span className="text-slate-400">{STUDENT_PROFILE.campus}</span>
             </motion.p>
-
-            <motion.button
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.25 }}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={triggerConfetti}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-gradient-to-r from-amber-500/20 to-yellow-500/15 px-4 py-1.5 text-xs font-semibold text-amber-200 shadow-lg shadow-amber-500/10 transition hover:border-amber-300/70 hover:bg-amber-400/25"
-            >
-              <PartyPopper className="h-3.5 w-3.5 text-amber-300" />
-              <span>¡Celebrar Grado 302!</span>
-            </motion.button>
           </div>
 
           {/* Horizontal Scrollable Grade Wings Selector */}
@@ -320,6 +313,21 @@ export function App() {
           ver cada detalle.
         </p>
       </footer>
+
+      {/* Floating Celebrate Button (bottom-right) */}
+      <motion.button
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.35 }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+        onClick={triggerConfetti}
+        aria-label="¡Celebrar!"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-amber-300/60 bg-gradient-to-r from-amber-500 to-yellow-400 px-4 py-3 text-xs font-extrabold text-slate-950 shadow-[0_12px_35px_-6px_rgba(251,191,36,0.55)] transition hover:brightness-105 sm:px-5 sm:py-3.5 sm:text-sm"
+      >
+        <PartyPopper className="h-4 w-4 sm:h-5 sm:w-5" />
+        <span>¡Celebrar!</span>
+      </motion.button>
 
       {/* Lightbox Zoom Modal */}
       <ExhibitModal
